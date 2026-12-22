@@ -16,7 +16,10 @@ LINE = "3:07 a.m., inside the mosquito net you swore was sealed: I bit your eyel
 
 def main() -> None:
     # Gate: UTF-8, one line, 1-100 characters, not only whitespace.
+    # The line is plain ASCII, so characters and bytes agree at 90,
+    # which also keeps the byte tie-break as low as the joke allows.
     assert LINE.strip() and 1 <= len(LINE) <= 100 and "\n" not in LINE
+    assert len(LINE.encode("utf-8")) == len(LINE) == 90
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
